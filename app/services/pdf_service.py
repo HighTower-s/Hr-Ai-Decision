@@ -1,6 +1,7 @@
 import pymupdf
 
 MIN_TEXT_LENGTH = 100
+MAX_GARBLED_RATIO = 0.2
 
 
 class NotPdfError(Exception):
@@ -24,7 +25,9 @@ def extract_text(content: bytes) -> str:
     except pymupdf.FileDataError:
         raise UnreadablePdfError("The PDF could not be opened. It may be damaged")
 
-    if len(text) < MIN_TEXT_LENGTH:
+    # ฟอนต์ใน PDF บางไฟล์ทำให้ตัวอักษรที่ดึงออกมากลายเป็น ? หรือ \ufffd
+    garbled = text.count("?") + text.count("\ufffd")
+    if len(text) < MIN_TEXT_LENGTH or garbled / len(text) > MAX_GARBLED_RATIO:
         raise UnreadablePdfError(
             "No readable text found. The PDF may be a scan. Please send a PDF with selectable text"
         )

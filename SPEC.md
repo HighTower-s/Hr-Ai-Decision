@@ -105,7 +105,7 @@ LLM_MODEL=gemini-3.5-flash-lite
 
 หน้าที่:
 - รวบรวมและทำความเข้าใจความต้องการของระบบจากผู้ใช้หรือทีมธุรกิจ
-- ออกแบบและปรับแต่ง prompt
+- ออกแบบ พัฒนา และปรับแต่งคำสั่ง prompt เพื่อเพิ่มประสิทธิภาพการทำงานของ AI
 - ออกแบบโครงสร้างและกระบวนการทำงานของ AI application
 - พัฒนา AI application ด้วย LLM
 - ทดสอบและประเมินประสิทธิภาพของ AI application
@@ -213,6 +213,7 @@ LLM_MODEL=gemini-3.5-flash-lite
 | ติดรหัสผ่าน | 422 | The PDF is password-protected. Please unlock it and try again |
 | เปิดไม่ได้ | 422 | The PDF could not be opened. It may be damaged |
 | ข้อความน้อยกว่า 100 ตัวอักษร | 422 | No readable text found. The PDF may be a scan. Please send a PDF with selectable text |
+| มี `?` หรือ `\ufffd` เกิน 20% ของข้อความ | 422 | No readable text found. The PDF may be a scan. Please send a PDF with selectable text |
 | เรียก LLM ไม่สำเร็จ | 502 | The LLM request failed. Please try again |
 | LLM ตอบว่างหรือผิดโครงสร้าง | 502 | The LLM returned an invalid response. Please try again |
 
@@ -261,7 +262,7 @@ system prompt ต้องมี
 | ขั้น | ทำอะไร | ผ่านเมื่อ |
 |---|---|---|
 | 1 | โครงโปรเจกต์, `config.py`, `jd.txt`, `.gitignore`, `requirements.txt` | API เปิดได้ และ git ไม่เห็น `.env` |
-| 2 | `pdf_service.py` และ `/analyze` แบบคืนข้อความ 500 ตัวแรก | ผ่าน test ไฟล์ 5 แบบในหัวข้อ 10 |
+| 2 | `pdf_service.py` และ `/analyze` แบบคืนข้อความ 500 ตัวแรก | ผ่าน test ไฟล์ 6 แบบในหัวข้อ 10 |
 | 3 | `schemas.py` | ระดับ 5, ช่องขาด และข้อความที่ไม่ใช่ JSON ถูกปฏิเสธ |
 | 4 | `scoring.py` | น้ำหนักรวม 100 และตัวอย่างได้ 66.25 |
 | 5 | `llm_service.py` | เรียกจริงกับ Resume สมมติแล้วได้ครบ 5 ด้าน |
@@ -273,7 +274,7 @@ system prompt ต้องมี
 
 ## 10. Test
 
-ไฟล์ 5 แบบสำหรับ PDF (สร้างใน test ด้วย PyMuPDF ได้)
+ไฟล์ 6 แบบสำหรับ PDF (สร้างใน test ด้วย PyMuPDF ได้)
 
 | ไฟล์ | ต้องได้ |
 |---|---|
@@ -282,6 +283,7 @@ system prompt ต้องมี
 | ไฟล์ที่มีแค่ `%PDF-` | 422 |
 | PDF ติดรหัสผ่าน | 422 |
 | PDF ที่ไม่มีข้อความ (แทนไฟล์สแกน) | 422 |
+| PDF ที่ข้อความกลายเป็น `?` | 422 |
 
 test อื่น
 - ขอบคะแนน: 49.99, 50, 74.99 และ 75 ได้ `match_level` ถูกต้อง
