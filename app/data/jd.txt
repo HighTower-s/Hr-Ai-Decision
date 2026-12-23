@@ -9,11 +9,11 @@
 - ทำงานร่วมกับวิศวกรซอฟต์แวร์เพื่อนำไปใช้จริง
 
 คุณสมบัติที่ต้องการ:
-- Python, prompt engineering, context engineering
-- การคิดวิเคราะห์และแก้ปัญหา
-- เข้าใจ AI automation และ data-driven solutions
-- เข้าใจ NLP และแนวคิด machine learning
-- มีประสบการณ์กับ API, JSON หรือ automation pipelines
+- ชำนาญในการเขียนโปรแกรมด้วย Python, prompt engineering และ context engineering
+- มีทักษะในการคิดวิเคราะห์และแก้ไขปัญหาได้อย่างดีเยี่ยม
+- มีความเข้าใจในด้าน AI ระบบอัตโนมัติ (automation) และ data-driven solutions
+- มีความเข้าใจเกี่ยวกับ Natural Language Processing (NLP) และแนวคิดของ machine learning
+- มีประสบการณ์ในการทำงานกับ API, JSON หรือ automation pipelines
 
 ข้อได้เปรียบ (ไม่บังคับ):
-- n8n, SQL, Docker, Cloud
+- หากมีประสบการณ์การใช้งานเครื่องมือหรือเทคโนโลยี เช่น n8n, SQL, Docker หรือแพลตฟอร์ม Cloud จะได้รับการพิจารณาเป็นพิเศษ

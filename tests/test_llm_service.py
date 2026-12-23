@@ -9,7 +9,8 @@ from app.services.llm_service import LLMError, analyze_resume
 
 CRITERION = {"level": 3, "reason": "เหตุผล", "evidence": ["Python"], "missing": []}
 VALID_ANSWER = {
-    **{name: CRITERION for name in ["skills", "knowledge", "experience", "tools", "education"]},
+    **{name: CRITERION for name in ["skills", "knowledge", "experience", "tools"]},
+    "education": "ปริญญาตรี วิทยาการคอมพิวเตอร์",
     "strengths": [],
     "gaps": [],
     "summary": "สรุป",

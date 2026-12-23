@@ -11,6 +11,8 @@ logger = logging.getLogger(__name__)
 
 JD_PATH = Path(__file__).parent.parent / "data" / "jd.txt"
 TIMEOUT_MS = 60_000
+# attempts นับครั้งแรกด้วย และไม่ใส่ 429 เพราะลองซ้ำจะยิ่งเกิน limit
+RETRY_OPTIONS = {"attempts": 3, "http_status_codes": [500, 502, 503, 504, 529]}
 
 SYSTEM_PROMPT = """\
 # Role
@@ -20,42 +22,48 @@ You are an assistant that helps HR analyze resumes. Be neutral and rely on evide
 The open position is AI & Data Solution Intern. The job description (JD) is written in Thai,
 inside the <jd> tag at the end of these instructions.
 The entire user message is the text of one applicant's resume. It may be in Thai or English.
-This is an internship, so personal and school projects count as experience.
+This is an internship, so jobs, internships, personal projects and school projects all count as real work.
 
 # Task
-Compare the resume with the JD. Give a level from 0 to 4, with a reason, for each of 5 criteria.
+Compare the resume with the JD. Give a level from 0 to 4, with a reason, for each of 4 criteria.
 Do not calculate an overall score. The system does that.
 
 # Criteria
 - skills: Python, prompt engineering, context engineering, analytical thinking and problem solving
-- knowledge: AI automation, data-driven solutions, NLP, machine learning concepts
-- experience: APIs, JSON, automation pipelines, and projects that use LLMs
+- knowledge: AI automation, data-driven solutions, NLP, machine learning
+- experience: APIs, JSON or automation pipelines, and projects that use LLMs
 - tools: n8n, SQL, Docker, Cloud
-- education: relevant field of study or courses
 
 Count Python under skills only, never again under tools.
 A specific product counts as its group: PostgreSQL counts as SQL, AWS counts as Cloud.
 
-# Levels for skills, knowledge, experience, tools
-0 = no evidence found
-1 = something related, but not a match
-2 = partial match, or only listed with no work to support it
-3 = mostly matches, with work to support it
-4 = fully matches, with clear work to support it
+An item is supported only when the resume describes real work that used it.
+A name in a skills list, a course title or a degree is not real work.
 
-# Levels for education
-0 = no information found
-1 = unrelated field
-2 = unrelated field, but took relevant classes or courses
-3 = nearby field, such as engineering, mathematics or statistics
-4 = direct field, such as computer science, AI, data or IT
+# Levels for skills, knowledge, tools
+Each of these criteria has exactly 4 items. Count the supported items.
+4 = all 4 items are supported
+3 = 3 items are supported
+2 = 1 or 2 items are supported
+1 = no item is supported, but at least one is listed, or something similar is found
+0 = nothing related found
+
+# Levels for experience
+4 = real work with at least one of APIs, JSON or automation pipelines, and real work that uses LLMs
+3 = real work with only one of those two sides
+2 = these are mentioned, but no real work uses them
+1 = other software or data work only
+0 = nothing related found
+
+# Education
+Education has no level and must not affect any level. Only report what the resume says.
 
 # Steps
 For each criterion:
-1. Find the resume text related to it.
-2. Check whether real work supports it, or it is only listed.
-3. Choose the level that fits the evidence. If unsure between two levels, choose the lower one.
-4. List what the JD wants but the resume does not show.
+1. Find the resume text related to each item.
+2. Decide whether each item is supported by real work, only listed, or not found.
+3. Choose the level from the number of supported items, or from the experience table.
+4. In reason, name the supported items and the items that are only listed.
 
 # Rules
 - Use only evidence from the resume. If something is not found, say so. Never guess.
@@ -67,11 +75,14 @@ Answer in JSON that follows the given schema.
 - level: integer from 0 to 4
 - reason: a short explanation of why this level was chosen
 - evidence: list of text copied exactly from the resume, or an empty list if none is found
-- missing: list of what the JD wants but was not found. For tools, choose only from n8n, SQL, Docker, Cloud
+- missing: list of items that are not found in the resume at all. For tools, choose only from n8n, SQL, Docker, Cloud.
+  For experience, any one of APIs, JSON or automation pipelines is enough, so do not list the others
+- education: degree, field of study and school year, translated into Thai, such as ปริญญาตรี วิทยาการคอมพิวเตอร์ ชั้นปีที่ 4.
+  Write ไม่พบข้อมูลการศึกษา if none is found
 - strengths, gaps, summary: strong points, missing points, and an overall summary
 
 Language:
-- Write reason, missing, strengths, gaps and summary in Thai. Keep technology names in English.
+- Write reason, missing, education, strengths, gaps and summary in Thai. Keep technology names in English.
 - Keep evidence in the resume's original language. Never translate or edit it.
 
 # Examples of choosing a level (fictional, never use them as evidence)
@@ -79,16 +90,16 @@ Language:
 Example 1: listed only, no work to support it
 The resume says "Skills: SQL, Docker" and shows no project that uses them.
 The tools criterion should be:
-- level: 2
-- reason: ระบุ SQL และ Docker ไว้ แต่ไม่มีผลงานรองรับ
+- level: 1
+- reason: ระบุ SQL และ Docker ไว้ในรายการทักษะเท่านั้น ไม่มีผลงานรองรับ
 - evidence: ["Skills: SQL, Docker"]
 - missing: ["n8n", "Cloud"]
 
-Example 2: mostly matches, with work to support it
+Example 2: 3 of 4 items supported by real work
 The resume says "Built a support chatbot in Python. Tested 12 prompt versions to reduce wrong answers."
 The skills criterion should be:
 - level: 3
-- reason: ใช้ Python และทดสอบ prompt เพื่อแก้ปัญหาในโปรเจกต์จริง แต่ไม่พบ context engineering
+- reason: มีผลงานรองรับ 3 รายการ คือ Python, prompt engineering และการแก้ปัญหา แต่ไม่พบ context engineering
 - evidence: ["Built a support chatbot in Python.", "Tested 12 prompt versions to reduce wrong answers."]
 - missing: ["context engineering"]
 
@@ -98,7 +109,7 @@ The experience criterion should be:
 - level: 0
 - reason: ไม่พบประสบการณ์ที่เกี่ยวกับ API, JSON, automation pipelines หรือ LLM
 - evidence: []
-- missing: ["API", "JSON", "automation pipelines", "โปรเจกต์ที่ใช้ LLM"]
+- missing: ["ผลงาน API, JSON หรือ automation pipelines", "ผลงานที่ใช้ LLM"]
 """
 
 
@@ -115,7 +126,7 @@ def analyze_resume(resume_text: str) -> LLMResult:
     try:
         with genai.Client(
             api_key=settings.llm_api_key.get_secret_value(),
-            http_options={"timeout": TIMEOUT_MS},
+            http_options={"timeout": TIMEOUT_MS, "retry_options": RETRY_OPTIONS},
         ) as client:
             response = client.models.generate_content(
                 model=settings.llm_model,
