@@ -3,8 +3,13 @@ import pytest
 from app.services.llm_service import build_system_prompt
 
 
-def test_prompt_contains_job_description():
-    assert "n8n, SQL, Docker, Cloud" in build_system_prompt().split("<jd>")[1]
+def test_prompt_contains_thai_job_description():
+    # ข้อความนี้มีเฉพาะใน jd.txt
+    assert "ข้อได้เปรียบ (ไม่บังคับ)" in build_system_prompt()
+
+
+def test_prompt_asks_for_thai_output():
+    assert "in Thai" in build_system_prompt()
 
 
 @pytest.mark.parametrize(
