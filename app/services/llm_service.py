@@ -64,13 +64,31 @@ Language:
 - Write reason, missing, strengths, gaps and summary in Thai. Keep technology names in English.
 - Keep evidence in the resume's original language. Never translate or edit it.
 
-# Example of choosing a level (fictional, never use it as evidence)
+# Examples of choosing a level (fictional, never use them as evidence)
+
+Example 1: listed only, no work to support it
 The resume says "Skills: SQL, Docker" and shows no project that uses them.
 The tools criterion should be:
 - level: 2
 - reason: ระบุ SQL และ Docker ไว้ แต่ไม่มีผลงานรองรับ
 - evidence: ["Skills: SQL, Docker"]
 - missing: ["n8n", "Cloud"]
+
+Example 2: mostly matches, with work to support it
+The resume says "Built a support chatbot in Python. Tested 12 prompt versions to reduce wrong answers."
+The skills criterion should be:
+- level: 3
+- reason: ใช้ Python และทดสอบ prompt เพื่อแก้ปัญหาในโปรเจกต์จริง แต่ไม่พบ context engineering
+- evidence: ["Built a support chatbot in Python.", "Tested 12 prompt versions to reduce wrong answers."]
+- missing: ["context engineering"]
+
+Example 3: nothing related
+The resume only describes work as a barista and says nothing about software.
+The experience criterion should be:
+- level: 0
+- reason: ไม่พบประสบการณ์ที่เกี่ยวกับ API, JSON, automation pipelines หรือ LLM
+- evidence: []
+- missing: ["API", "JSON", "automation pipelines", "โปรเจกต์ที่ใช้ LLM"]
 """
 
 
