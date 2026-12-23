@@ -12,8 +12,14 @@ def test_prompt_asks_for_thai_output():
     assert "in Thai" in build_system_prompt()
 
 
-@pytest.mark.parametrize(
-    "criterion", ["skills", "knowledge", "experience", "tools", "education"]
-)
+@pytest.mark.parametrize("criterion", ["skills", "knowledge", "experience", "tools"])
 def test_prompt_explains_every_criterion(criterion):
     assert f"- {criterion}:" in build_system_prompt()
+
+
+def test_prompt_treats_education_as_information_only():
+    prompt = build_system_prompt()
+
+    assert "each of 4 criteria" in prompt
+    assert "- education:" in prompt
+    assert "Education has no level" in prompt

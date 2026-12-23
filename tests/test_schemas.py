@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from app.schemas import LLMResult
 
-CRITERIA = ["skills", "knowledge", "experience", "tools", "education"]
+CRITERIA = ["skills", "knowledge", "experience", "tools"]
 
 
 @pytest.fixture
@@ -18,6 +18,7 @@ def answer():
     }
     return {
         **{name: dict(criterion) for name in CRITERIA},
+        "education": "ปริญญาตรี วิทยาการคอมพิวเตอร์",
         "strengths": ["มีโปรเจกต์ที่ใช้ LLM"],
         "gaps": ["ไม่พบ Docker"],
         "summary": "ตรงบางส่วน",
@@ -41,7 +42,7 @@ def test_level_outside_range_is_rejected(answer, level):
         LLMResult.model_validate_json(json.dumps(answer))
 
 
-@pytest.mark.parametrize("field", [*CRITERIA, "strengths", "gaps", "summary"])
+@pytest.mark.parametrize("field", [*CRITERIA, "education", "strengths", "gaps", "summary"])
 def test_missing_field_is_rejected(answer, field):
     del answer[field]
 

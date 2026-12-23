@@ -1,4 +1,8 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
+
+MatchLevel = Literal["strong_match", "partial_match", "weak_match"]
 
 
 class CriterionResult(BaseModel):
@@ -13,7 +17,7 @@ class LLMResult(BaseModel):
     knowledge: CriterionResult
     experience: CriterionResult
     tools: CriterionResult
-    education: CriterionResult
+    education: str
     strengths: list[str]
     gaps: list[str]
     summary: str
@@ -33,8 +37,9 @@ class CriterionScore(BaseModel):
 class AnalysisResult(BaseModel):
     position: str
     overall_score: float
-    match_level: str
+    match_level: MatchLevel
     breakdown: list[CriterionScore]
+    education: str
     strengths: list[str]
     gaps: list[str]
     summary: str

@@ -1,9 +1,9 @@
 import unicodedata
 
-from app.schemas import AnalysisResult, CriterionScore, LLMResult
+from app.schemas import AnalysisResult, CriterionScore, LLMResult, MatchLevel
 
 POSITION = "AI & Data Solution Intern"
-WEIGHTS = {"skills": 30, "knowledge": 25, "experience": 25, "tools": 15, "education": 5}
+WEIGHTS = {"skills": 30, "knowledge": 25, "experience": 30, "tools": 15}
 POINTS_PER_LEVEL = 25
 
 
@@ -27,6 +27,8 @@ def build_result(llm_result: LLMResult, resume_text: str) -> AnalysisResult:
                 missing=criterion.missing,
             )
         )
+        if criterion.level == 4 and criterion.missing:
+            warnings.append(f"{name}: level 4 was given but some requirements are missing")
         for text in criterion.evidence:
             if normalize(text) not in resume:
                 warnings.append(f'{name}: evidence not found in resume: "{text}"')
@@ -37,6 +39,7 @@ def build_result(llm_result: LLMResult, resume_text: str) -> AnalysisResult:
         overall_score=overall_score,
         match_level=get_match_level(overall_score),
         breakdown=breakdown,
+        education=llm_result.education,
         strengths=llm_result.strengths,
         gaps=llm_result.gaps,
         summary=llm_result.summary,
@@ -44,12 +47,12 @@ def build_result(llm_result: LLMResult, resume_text: str) -> AnalysisResult:
     )
 
 
-def get_match_level(score: float) -> str:
+def get_match_level(score: float) -> MatchLevel:
     if score >= 75:
-        return "ตรงมาก"
+        return "strong_match"
     if score >= 50:
-        return "ตรงบางส่วน"
-    return "ยังไม่ตรง"
+        return "partial_match"
+    return "weak_match"
 
 
 def normalize(text: str) -> str:
