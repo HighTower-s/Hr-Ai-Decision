@@ -46,11 +46,22 @@ LOCKED_PDF = make_pdf(
             422,
             "No readable text found. The PDF may be a scan. Please send a PDF with selectable text",
         ),
+        (
+            make_pdf("Resume ??????? Python " * 20),
+            422,
+            "No readable text found. The PDF may be a scan. Please send a PDF with selectable text",
+        ),
     ],
-    ids=["fake-pdf", "damaged", "password", "no-text"],
+    ids=["fake-pdf", "damaged", "password", "no-text", "garbled"],
 )
 def test_bad_file_is_rejected(content, status, message):
     response = send(content)
 
     assert response.status_code == status
     assert response.json() == {"detail": message}
+
+
+def test_a_few_question_marks_are_accepted():
+    response = send(make_pdf(RESUME_TEXT + "Any questions? Contact me?"))
+
+    assert response.status_code == 200
