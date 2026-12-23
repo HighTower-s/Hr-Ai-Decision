@@ -10,7 +10,6 @@ RESUME_TEXT = "Built a chatbot with Python and Gemini API. " * 20
 
 
 def make_pdf(text="", **save_options):
-    """สร้าง PDF 1 หน้าในหน่วยความจำ"""
     doc = pymupdf.open()
     page = doc.new_page()
     page.insert_textbox(page.rect, text)
@@ -39,13 +38,13 @@ LOCKED_PDF = make_pdf(
 @pytest.mark.parametrize(
     "content, status, message",
     [
-        (b"just a text file", 400, "รองรับเฉพาะไฟล์ PDF เท่านั้น"),
-        (b"%PDF-", 422, "เปิดไฟล์ไม่ได้ ไฟล์อาจเสียหาย"),
-        (LOCKED_PDF, 422, "ไฟล์ติดรหัสผ่าน กรุณาปลดล็อกแล้วส่งใหม่"),
+        (b"just a text file", 400, "Only PDF files are supported"),
+        (b"%PDF-", 422, "The PDF could not be opened. It may be damaged"),
+        (LOCKED_PDF, 422, "The PDF is password-protected. Please unlock it and try again"),
         (
             make_pdf(),
             422,
-            "ไม่พบข้อความในไฟล์ อาจเป็นไฟล์สแกน กรุณาส่ง PDF ที่คัดลอกข้อความได้",
+            "No readable text found. The PDF may be a scan. Please send a PDF with selectable text",
         ),
     ],
     ids=["fake-pdf", "damaged", "password", "no-text"],

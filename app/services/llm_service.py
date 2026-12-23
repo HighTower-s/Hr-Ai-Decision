@@ -75,6 +75,5 @@ The tools criterion should be:
 
 
 def build_system_prompt() -> str:
-    """รวมคำสั่งกับ JD เป็น system prompt เดียว"""
     jd = JD_PATH.read_text(encoding="utf-8")
     return f"{SYSTEM_PROMPT}\n<jd>\n{jd}</jd>"
