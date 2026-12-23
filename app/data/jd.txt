@@ -1,0 +1,19 @@
+ตำแหน่ง: AI & Data Solution Intern
+
+หน้าที่:
+- รวบรวมและทำความเข้าใจความต้องการของระบบจากผู้ใช้หรือทีมธุรกิจ
+- ออกแบบและปรับแต่ง prompt
+- ออกแบบโครงสร้างและกระบวนการทำงานของ AI application
+- พัฒนา AI application ด้วย LLM
+- ทดสอบและประเมินประสิทธิภาพของ AI application
+- ทำงานร่วมกับวิศวกรซอฟต์แวร์เพื่อนำไปใช้จริง
+
+คุณสมบัติที่ต้องการ:
+- Python, prompt engineering, context engineering
+- การคิดวิเคราะห์และแก้ปัญหา
+- เข้าใจ AI automation และ data-driven solutions
+- เข้าใจ NLP และแนวคิด machine learning
+- มีประสบการณ์กับ API, JSON หรือ automation pipelines
+
+ข้อได้เปรียบ (ไม่บังคับ):
+- n8n, SQL, Docker, Cloud
