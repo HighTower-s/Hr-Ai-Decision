@@ -1,7 +1,5 @@
-# ความลับ ห้ามขึ้น Git
 .env
-
-# ไฟล์ที่เครื่องสร้างเอง
 .venv/
 __pycache__/
 .pytest_cache/
+Docs/filespostman/

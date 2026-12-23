@@ -209,12 +209,12 @@ LLM_MODEL=gemini-3.5-flash-lite
 
 | กรณี | รหัส | ข้อความ |
 |---|---|---|
-| เนื้อไฟล์ไม่ขึ้นต้นด้วย `%PDF-` | 400 | รองรับเฉพาะไฟล์ PDF เท่านั้น |
-| ติดรหัสผ่าน | 422 | ไฟล์ติดรหัสผ่าน กรุณาปลดล็อกแล้วส่งใหม่ |
-| เปิดไม่ได้ | 422 | เปิดไฟล์ไม่ได้ ไฟล์อาจเสียหาย |
-| ข้อความน้อยกว่า 100 ตัวอักษร | 422 | ไม่พบข้อความในไฟล์ อาจเป็นไฟล์สแกน กรุณาส่ง PDF ที่คัดลอกข้อความได้ |
-| เรียก LLM ไม่สำเร็จ | 502 | เรียก LLM ไม่สำเร็จ กรุณาลองใหม่ |
-| LLM ตอบว่างหรือผิดโครงสร้าง | 502 | LLM ตอบกลับผิดรูปแบบ กรุณาลองใหม่ |
+| เนื้อไฟล์ไม่ขึ้นต้นด้วย `%PDF-` | 400 | Only PDF files are supported |
+| ติดรหัสผ่าน | 422 | The PDF is password-protected. Please unlock it and try again |
+| เปิดไม่ได้ | 422 | The PDF could not be opened. It may be damaged |
+| ข้อความน้อยกว่า 100 ตัวอักษร | 422 | No readable text found. The PDF may be a scan. Please send a PDF with selectable text |
+| เรียก LLM ไม่สำเร็จ | 502 | The LLM request failed. Please try again |
+| LLM ตอบว่างหรือผิดโครงสร้าง | 502 | The LLM returned an invalid response. Please try again |
 
 - เช็ก format จากเนื้อไฟล์ ไม่ใช้นามสกุลหรือ Content-Type เพราะผู้ส่งแก้ได้
 - ห้ามส่งข้อความ error ภายในหรือ API key กลับไปให้ผู้ใช้

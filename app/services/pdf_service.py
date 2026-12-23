@@ -4,29 +4,28 @@ MIN_TEXT_LENGTH = 100
 
 
 class NotPdfError(Exception):
-    """ไฟล์ที่ส่งมาไม่ใช่ PDF"""
+    pass
 
 
 class UnreadablePdfError(Exception):
-    """เป็น PDF แต่อ่านข้อความไม่ได้"""
+    pass
 
 
 def extract_text(content: bytes) -> str:
-    """ตรวจไฟล์และดึงข้อความจาก PDF"""
     # ดูจากเนื้อไฟล์ เพราะนามสกุลและ Content-Type ผู้ส่งแก้เองได้
     if not content.startswith(b"%PDF-"):
-        raise NotPdfError("รองรับเฉพาะไฟล์ PDF เท่านั้น")
+        raise NotPdfError("Only PDF files are supported")
 
     try:
         with pymupdf.open(stream=content, filetype="pdf") as doc:
             if doc.needs_pass:
-                raise UnreadablePdfError("ไฟล์ติดรหัสผ่าน กรุณาปลดล็อกแล้วส่งใหม่")
+                raise UnreadablePdfError("The PDF is password-protected. Please unlock it and try again")
             text = "\n".join(page.get_text() for page in doc).strip()
     except pymupdf.FileDataError:
-        raise UnreadablePdfError("เปิดไฟล์ไม่ได้ ไฟล์อาจเสียหาย")
+        raise UnreadablePdfError("The PDF could not be opened. It may be damaged")
 
     if len(text) < MIN_TEXT_LENGTH:
         raise UnreadablePdfError(
-            "ไม่พบข้อความในไฟล์ อาจเป็นไฟล์สแกน กรุณาส่ง PDF ที่คัดลอกข้อความได้"
+            "No readable text found. The PDF may be a scan. Please send a PDF with selectable text"
         )
     return text

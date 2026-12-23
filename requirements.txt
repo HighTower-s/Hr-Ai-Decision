@@ -1,14 +1,9 @@
-# API
 fastapi==0.168.4
 uvicorn==0.58.0
 python-multipart==0.0.37
 pydantic==2.14.4
 pydantic-settings==2.16.4
-
-# อ่าน PDF และเรียก LLM
 pymupdf==2.3
 google-genai==3.12.0
-
-# test
 pytest==9.2.0
 httpx==0.29.0
