@@ -1,6 +1,16 @@
+import logging
 from pathlib import Path
 
+from google import genai
+from pydantic import ValidationError
+
+from app.config import settings
+from app.schemas import LLMResult
+
+logger = logging.getLogger(__name__)
+
 JD_PATH = Path(__file__).parent.parent / "data" / "jd.txt"
+TIMEOUT_MS = 60_000
 
 SYSTEM_PROMPT = """\
 # Role
@@ -95,3 +105,33 @@ The experience criterion should be:
 def build_system_prompt() -> str:
     jd = JD_PATH.read_text(encoding="utf-8")
     return f"{SYSTEM_PROMPT}\n<jd>\n{jd}</jd>"
+
+
+class LLMError(Exception):
+    pass
+
+
+def analyze_resume(resume_text: str) -> LLMResult:
+    try:
+        with genai.Client(
+            api_key=settings.llm_api_key.get_secret_value(),
+            http_options={"timeout": TIMEOUT_MS},
+        ) as client:
+            response = client.models.generate_content(
+                model=settings.llm_model,
+                contents=resume_text,
+                config={
+                    "system_instruction": build_system_prompt(),
+                    "response_mime_type": "application/json",
+                    "response_json_schema": LLMResult.model_json_schema(),
+                },
+            )
+    # SDK โยน error หลายชนิด (ไม่มี key, เน็ตหลุด, หมดเวลา, โควตาเต็ม) แต่ผู้ใช้ทำได้อย่างเดียวคือลองใหม่
+    except Exception:
+        logger.exception("Gemini request failed")
+        raise LLMError("The LLM request failed. Please try again")
+
+    try:
+        return LLMResult.model_validate_json(response.text or "")
+    except ValidationError:
+        raise LLMError("The LLM returned an invalid response. Please try again")

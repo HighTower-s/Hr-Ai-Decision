@@ -241,6 +241,8 @@ result = LLMResult.model_validate_json(response.text)
 - เอกสารบางหน้าใช้ `response_format` แต่ SDK 3.12.0 ไม่รับค่านั้น
 - `response.text` อาจเป็น `None` ต้องจัดการเป็น 502
 - สร้าง client ตอนเรียกใช้ ไม่ใช่ตอน import เพื่อให้ test รันได้โดยไม่มี key
+- ใช้ `with genai.Client(...) as client` เพราะถ้าไม่เก็บ client ไว้ มันจะถูกปิดก่อนส่งคำขอ
+- ตั้ง timeout 60 วินาที เพราะ SDK ไม่ได้ตั้งไว้ให้ ถ้าเกินให้เป็น 502
 
 system prompt ต้องมี
 1. บทบาท: ผู้ช่วยวิเคราะห์ Resume
