@@ -1,0 +1,5 @@
+# ส่งเข้า image เฉพาะที่ใช้จริง เพื่อไม่ให้ .env และ Resume หลุดเข้าไป
+*
+!app
+!requirements.txt
+**/__pycache__
