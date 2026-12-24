@@ -5,3 +5,4 @@ __pycache__/
 Docs/filespostman/
 Docs/evaluation*.xlsx
 ~$*
+Docs/output/
