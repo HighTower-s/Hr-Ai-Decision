@@ -1,13 +1,22 @@
 <p align="center">
-  <img src="web/app/icon.svg" alt="" width="96">
+  <img src="Docs/logo.svg" alt="โลโก้ Resume Analyzer" width="140">
 </p>
 
-<h1 align="center">Resume Analyzer</h1>
+<h1 align="center"><img src="Docs/logo.svg" alt="" width="36" align="center"> Resume Analyzer</h1>
+
+<p align="center"><em>Upload a resume, get a score with evidence.</em></p>
 
 <p align="center">
-  วิเคราะห์ Resume (PDF) เทียบกับ JD ตำแหน่ง AI &amp; Data Solution Intern<br>
-  แล้วคืนผลเป็น JSON ที่มีคะแนน เหตุผล และหลักฐาน
+  <img src="https://img.shields.io/github/last-commit/HighTower-s/Hr-Ai-Decision?color=2e2a33" alt="Last commit">
+  <img src="https://img.shields.io/badge/Gemini-3.5_Flash_Lite-ffd66b?logo=googlegemini&logoColor=white" alt="Gemini 3.5 Flash Lite">
+  <br>
+  <img src="https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white" alt="Python 3.14">
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Next.js-black?logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white" alt="Docker">
 </p>
+
+วิเคราะห์ Resume (PDF) เทียบกับ JD ตำแหน่ง AI & Data Solution Intern แล้วคืนผลเป็น JSON ที่มีคะแนน เหตุผล และหลักฐาน
 
 ![หน้าเว็บแสดงผู้สมัคร 4 คนเรียงตามคะแนน](Docs/web.jpg)
 
