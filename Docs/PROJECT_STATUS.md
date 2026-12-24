@@ -17,8 +17,10 @@
 | D | คำนวณคะแนนและตรวจหลักฐาน | `feat/analysis` | ✅ เสร็จ |
 | E | เรียก Gemini | `feat/analysis` | ✅ เสร็จ |
 | F | ต่อทุกส่วนใน `/analyze` | `feat/analysis` | ✅ เสร็จ |
+| เสริม | หน้าเว็บ Next.js | `feat/web` | 🔎 รอตรวจ |
+| เสริม | รันด้วย Docker | `feat/web` | 🔎 รอตรวจ |
 | ขั้น 7 | Resume สมมติและประเมินผล | `feat/evaluation` | ⬜ ถัดไป |
-| ขั้น 8 | README และตรวจก่อนส่ง | `docs/readme` | ⬜ ยังไม่เริ่ม |
+| ขั้น 8 | README และตรวจก่อนส่ง | `docs/readme` | 🔎 รอตรวจ |
 
 ## ผ่านเมื่อ
 
