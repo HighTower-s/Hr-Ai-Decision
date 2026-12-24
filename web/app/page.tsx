@@ -29,6 +29,7 @@ async function analyze(file: File): Promise<Partial<Candidate>> {
 export default function Home() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [selectedId, setSelectedId] = useState<string>();
+  const [panelWidth, setPanelWidth] = useState(520);
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>({ key: "overall", descending: true });
   const [toast, setToast] = useState<{ text: string }>();
@@ -177,6 +178,8 @@ export default function Home() {
         <CandidateDetail
           file={selected.file}
           result={selected.result}
+          width={panelWidth}
+          onResize={setPanelWidth}
           onClose={() => setSelectedId(undefined)}
           onRemove={() => remove(selected.id)}
         />

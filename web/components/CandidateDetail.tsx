@@ -6,23 +6,58 @@ import { openPdf } from "@/lib/openPdf";
 import type { AnalysisResult, CriterionScore } from "@/lib/types";
 import { Art, Shape } from "./Art";
 
-type Props = { file: File; result: AnalysisResult; onClose: () => void; onRemove: () => void };
+const MIN_WIDTH = 360;
 
-export function CandidateDetail({ file, result, onClose, onRemove }: Props) {
+type Props = {
+  file: File;
+  result: AnalysisResult;
+  width: number;
+  onResize: (width: number) => void;
+  onClose: () => void;
+  onRemove: () => void;
+};
+
+export function CandidateDetail({ file, result, width, onResize, onClose, onRemove }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [showJson, setShowJson] = useState(false);
 
   useEffect(() => {
     dialog.current?.showModal();
+    dialog.current?.querySelector("button")?.focus();
   }, []);
+
+  function resize(newWidth: number) {
+    onResize(Math.max(MIN_WIDTH, Math.min(newWidth, document.documentElement.clientWidth)));
+  }
 
   return (
     <dialog
       ref={dialog}
+      style={{ width }}
       aria-labelledby="detail-name"
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && dialog.current?.close()}
     >
+      <div
+        className="grip"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="ปรับความกว้างแผง"
+        aria-valuenow={width}
+        aria-valuemin={MIN_WIDTH}
+        tabIndex={0}
+        title="ลากเพื่อขยาย"
+        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
+        onPointerMove={(event) => {
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            resize(document.documentElement.clientWidth - event.clientX);
+          }
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") resize(width + 40);
+          if (event.key === "ArrowRight") resize(width - 40);
+        }}
+      />
       <div className="sheet">
         <div className="bar">
           <button type="button" className="btn solid" onClick={() => dialog.current?.close()}>ปิด</button>
