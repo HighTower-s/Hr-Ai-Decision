@@ -1,0 +1,80 @@
+{
+  "position": "AI & Data Solution Intern",
+  "overall_score": 66.25,
+  "match_level": "partial_match",
+  "breakdown": [
+    {
+      "criterion": "skills",
+      "level": 3,
+      "score": 75.0,
+      "weight": 30,
+      "weighted_score": 22.5,
+      "reason": "มีผลงานรองรับ 3 รายการ คือ Python, prompt engineering และการคิดวิเคราะห์และแก้ไขปัญหา แต่ไม่พบ context engineering",
+      "evidence": [
+        "Built a chatbot with Python and the Gemini API.",
+        "Tested 8 prompt versions and compared the answers against 40 questions."
+      ],
+      "missing": [
+        "context engineering"
+      ]
+    },
+    {
+      "criterion": "knowledge",
+      "level": 1,
+      "score": 25.0,
+      "weight": 25,
+      "weighted_score": 6.25,
+      "reason": "มีการระบุหลักสูตร Natural Language Processing และ Machine Learning แต่ไม่มีผลงานจริงที่แสดงความเข้าใจด้าน AI automation หรือ data-driven solutions",
+      "evidence": [
+        "Introduction to Machine Learning, Natural Language Processing"
+      ],
+      "missing": [
+        "AI automation",
+        "data-driven solutions",
+        "NLP",
+        "machine learning"
+      ]
+    },
+    {
+      "criterion": "experience",
+      "level": 4,
+      "score": 100.0,
+      "weight": 30,
+      "weighted_score": 30.0,
+      "reason": "มีผลงานที่ใช้ API, JSON และทำงานร่วมกับ LLM ผ่านโครงการ FAQ Chatbot และ Weather Dashboard",
+      "evidence": [
+        "Built a chatbot with Python and the Gemini API.",
+        "Called a public REST API, parsed the JSON response and stored the results in PostgreSQL."
+      ],
+      "missing": []
+    },
+    {
+      "criterion": "tools",
+      "level": 2,
+      "score": 50.0,
+      "weight": 15,
+      "weighted_score": 7.5,
+      "reason": "มีผลงานที่ใช้ PostgreSQL (SQL) และระบุ Docker ไว้ในทักษะ แต่ไม่พบการใช้งาน n8n หรือ Cloud",
+      "evidence": [
+        "stored the results in PostgreSQL.",
+        "Docker (basic)"
+      ],
+      "missing": [
+        "n8n",
+        "Cloud"
+      ]
+    }
+  ],
+  "education": "ปริญญาตรี วิทยาการคอมพิวเตอร์ Example University ชั้นปีที่ 4",
+  "strengths": [
+    "มีประสบการณ์ใช้งาน Python และ Gemini API ในการพัฒนาโปรเจกต์",
+    "มีประสบการณ์จัดการข้อมูลผ่าน REST API, JSON และ PostgreSQL",
+    "มีความคุ้นเคยกับพื้นฐาน Docker และการทดสอบ Prompt"
+  ],
+  "gaps": [
+    "ขาดประสบการณ์ด้าน context engineering และระบบ automation เช่น n8n",
+    "ยังไม่มีผลงานที่แสดงความเข้าใจด้าน AI automation หรือ NLP ในระดับปฏิบัติจริงอย่างชัดเจน"
+  ],
+  "summary": "ผู้สมัครมีความสามารถด้านการพัฒนาด้วย Python และมีประสบการณ์ทำงานกับ API, JSON และฐานข้อมูล SQL รวมถึงเคยทดลองพัฒนา Chatbot และทดสอบ Prompt แต่ยังขาดทักษะด้าน context engineering และเครื่องมือระบบอัตโนมัติหรือคลาวด์",
+  "warnings": []
+}
